@@ -201,5 +201,12 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # bun completions
 [ -s "/home/laacz/.bun/_bun" ] && source "/home/laacz/.bun/_bun"
 
+# fnm
+FNM_PATH="/home/laacz/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "`fnm env`"
+fi
+
 # opencode
 export PATH=/home/laacz/.opencode/bin:$PATH
