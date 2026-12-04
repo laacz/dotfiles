@@ -5,6 +5,21 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# WSL: keep Windows dirs out of PATH. system32 alone has ~5000 entries over 9p,
+# so every command-hash rebuild (any PATH change, first prompt, any typo) costs
+# ~0.5s. Windows exes still run through the fallback below, just without tab
+# completion of their names.
+_win_path=(${(M)path:#/mnt/*})
+path=(${path:#/mnt/*})
+command_not_found_handler() {
+  local d
+  for d in $_win_path; do
+    [[ -x "$d/$1" ]] && { "$d/$1" "${@:2}"; return }
+  done
+  print -u2 "zsh: command not found: $1"
+  return 127
+}
+
 ZSHRC_DEBUG=0
 PROMPT_EOL_MARK=""
 
@@ -185,6 +200,13 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 # bun completions
 [ -s "/home/laacz/.bun/_bun" ] && source "/home/laacz/.bun/_bun"
+
+# fnm
+FNM_PATH="/home/laacz/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "`fnm env`"
+fi
 
 # opencode
 export PATH=/home/laacz/.opencode/bin:$PATH
