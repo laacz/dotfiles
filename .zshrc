@@ -188,3 +188,6 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # opencode
 export PATH=/home/laacz/.opencode/bin:$PATH
+
+. "$HOME/.local/bin/env"
+
