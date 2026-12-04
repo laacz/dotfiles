@@ -213,3 +213,5 @@ export PATH=/home/laacz/.opencode/bin:$PATH
 
 . "$HOME/.local/bin/env"
 
+# fuck this shit
+export T3CODE_TELEMETRY_ENABLED=false
