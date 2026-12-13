@@ -48,22 +48,6 @@ ln -s "$HOME/.dotfiles/.config/nvim" "$HOME/.config/nvim"
 rm -rf "$HOME/.mutagen.yml"
 ln -s "$HOME/.dotfiles/.mutagen.yml" "$HOME/.mutagen.yml"
 
-# zed
-mkdir -p "$HOME/.config/zed"
-rm -rf "$HOME/.config/zed/settings.json"
-ln -s "$HOME/.dotfiles/zed/settings.json" "$HOME/.config/zed/settings.json"
-rm -rf "$HOME/.config/zed/keymap.json"
-ln -s "$HOME/.dotfiles/zed/keymap.json" "$HOME/.config/zed/keymap.json"
-
 # psqlrc
 rm -rf "$HOME/.psqlrc"
 ln -s "$HOME/.dotfiles/.psqlrc" "$HOME/.psqlrc"
-
-# Claude Code
-for FFF in "$HOME/.dotfiles/claude"/*
-do
-    FFF=${FFF##*/}
-    echo "Claude Code: copying $FFF"
-    rm -rf "$HOME/.claude/$FFF"
-    ln -s "$HOME/.dotfiles/claude/$FFF" "$HOME/.claude/$FFF"
-done
