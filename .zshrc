@@ -180,13 +180,14 @@ then
     source <(fzf --zsh)
 fi
 
-# set up fd-find as fd, don't link if already exists
-if type fdfind >/dev/null 2>&1
+# fd (fdfind on debian/ubuntu): search hidden and ignored files by default.
+# fd has no config file, so the defaults live in the alias.
+if type fd >/dev/null 2>&1
 then
-    if ! type fd >/dev/null 2>&1
-    then
-        alias fd=fdfind
-    fi
+    alias fd='fd --hidden --no-ignore --exclude .git'
+elif type fdfind >/dev/null 2>&1
+then
+    alias fd='fdfind --hidden --no-ignore --exclude .git'
 fi
 
 [[ "$TERM_PROGRAM" == "vscode" ]] && . "$(code --locate-shell-integration-path zsh)"
