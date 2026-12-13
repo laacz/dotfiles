@@ -1,16 +1,19 @@
 [user]
     email = laacz@laacz.lv
     name = Kaspars Foigts
-[include]
-    path = .gitconfig.local
 [pull]
     rebase = false
 [init]
     defaultBranch = main
 [core]
-	autocrlf = input
+    autocrlf = input
 [credential "https://github.com"]
-	helper =
-	helper = !/usr/bin/gh auth git-credential
+    helper =
+    helper = !gh auth git-credential
 [credential "https://gist.github.com"]
-    helper = !/usr/bin/gh auth git-credential
+    helper =
+    helper = !gh auth git-credential
+# Machine-local and private settings (credential helpers, internal hosts).
+# Kept last so it can override anything above. Not tracked.
+[include]
+    path = ~/.gitconfig.local
